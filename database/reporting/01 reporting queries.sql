@@ -1,12 +1,4 @@
--- ============================================================================
--- Group 67 - PUSL2019 Information Management & Retrieval
--- Member 5: Advanced Database Features - Reporting Queries (6)
--- Target DBMS: Azure SQL Database / Microsoft SQL Server (AIFreelancingDB)
--- Note: Do NOT include USE AIFreelancingDB; when executing on Azure SQL.
--- ============================================================================
-
--- Report 1: Top Freelancers Leaderboard (Earnings, Net Payout, Rating, Rank)
-SELECT
+﻿SELECT
     DENSE_RANK() OVER (
         ORDER BY v.TotalAgreedValue DESC, COALESCE(v.AvgClientRating, 0) DESC
     ) AS EarningsRank,
@@ -25,7 +17,6 @@ FROM dbo.vw_FreelancerProjectSummary v
 ORDER BY EarningsRank, v.FreelancerName;
 GO
 
--- Report 2: Client Budget Utilization, Payments & Remaining Balances
 SELECT
     c.ClientID,
     c.FullName AS ClientName,
@@ -50,7 +41,6 @@ GROUP BY c.ClientID, c.FullName, c.OrganizationName, c.ClientType
 ORDER BY TotalPaidAmount DESC, TotalPostedBudget DESC;
 GO
 
--- Report 3: AI Service Demand, Revenue & Average Client Rating
 SELECT
     ServiceID,
     ServiceName,
@@ -64,7 +54,6 @@ FROM dbo.vw_AIServiceProjectReport
 ORDER BY TotalAgreedAmount DESC, TotalProjects DESC;
 GO
 
--- Report 4: AI Skill Demand vs. Active Freelancer Supply Gap
 SELECT
     sk.SkillID,
     sk.SkillName,
@@ -80,7 +69,6 @@ GROUP BY sk.SkillID, sk.SkillName
 ORDER BY ProjectsRequiringSkill DESC, DemandSupplyGap DESC, sk.SkillName;
 GO
 
--- Report 5: Payment Method & Transaction Status Breakdown
 SELECT
     PaymentMethod,
     Status AS PaymentStatus,
@@ -95,7 +83,6 @@ GROUP BY PaymentMethod, Status
 ORDER BY PaymentMethod, TotalAmount DESC;
 GO
 
--- Report 6: Project Proposal Competitiveness & Budget Variance
 SELECT
     pr.ProjectID,
     pr.Title AS ProjectTitle,

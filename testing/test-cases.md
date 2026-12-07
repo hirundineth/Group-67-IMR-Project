@@ -1,6 +1,6 @@
 # Member 5 Test Cases — Advanced Database Features (`AIFreelancingDB`)
 
-These test cases verify the **5 Triggers**, **5 Stored Procedures**, and **6 Reporting Queries** implemented for `AIFreelancingDB` on Azure SQL Database (`testing/member5_test_queries.sql`).
+These test cases verify the **5 Triggers**, **5 Stored Procedures**, and **6 Reporting Queries** implemented for `AIFreelancingDB` on Azure SQL Database (`testing/test queries.sql`).
 
 | Test ID | Feature Tested | Scenario | Input / Action | Expected Outcome |
 |---|---|---|---|---|
@@ -15,4 +15,4 @@ These test cases verify the **5 Triggers**, **5 Stored Procedures**, and **6 Rep
 | **TC-M5-09** | `trg_Payment_ValidateAndAutoTimestamp` (Test C3) | Block overpayment exceeding `AgreedAmount` | `INSERT INTO dbo.Payment` of `300000.00` `'Successful'` on `AssignmentID = 7` (`AgreedAmount = 480000`, already paid `240000`) | Blocked with Error `50004`: Total Successful payments cannot exceed Assignment `AgreedAmount`. |
 | **TC-M5-10** | `trg_Review_RequireCompletedAssignment` (Test C4) | Block review on an Active assignment | `INSERT INTO dbo.Review` on `AssignmentID = 7` (`Status = 'Active'`) | Blocked with Error `50005`: Reviews can only be submitted for Completed assignments. |
 | **TC-M5-11** | `trg_Project_PreventDeleteWithAssignments` (Test C5) | Block deleting a project that already has an assignment | `DELETE FROM dbo.Project WHERE ProjectID = 1` | Blocked with Error `50006`: Cannot delete a Project that already has an Assignment. |
-| **TC-M5-12** | Reporting Queries 1–6 (`01_reporting_queries.sql`) | Execute analytical & management reports | Run Reports 1 through 6 on `AIFreelancingDB` | All 6 reports execute without error and return accurate rankings, balances, service revenue, skill gaps, payment breakdowns, and proposal variance. |
+| **TC-M5-12** | Reporting Queries 1–6 (`01 reporting queries.sql`) | Execute analytical & management reports | Run Reports 1 through 6 on `AIFreelancingDB` | All 6 reports execute without error and return accurate rankings, balances, service revenue, skill gaps, payment breakdowns, and proposal variance. |

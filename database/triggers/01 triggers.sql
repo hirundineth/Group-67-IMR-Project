@@ -1,12 +1,4 @@
--- ============================================================================
--- Group 67 - PUSL2019 Information Management & Retrieval
--- Member 5: Advanced Database Features - Triggers (5)
--- Target DBMS: Azure SQL Database / Microsoft SQL Server (AIFreelancingDB)
--- Note: Do NOT include USE AIFreelancingDB; when executing on Azure SQL.
--- ============================================================================
-
--- 1. Validate new proposals: Freelancer must be Active and Project must be Open
-CREATE OR ALTER TRIGGER dbo.trg_Proposal_ValidateSubmission
+﻿CREATE OR ALTER TRIGGER dbo.trg_Proposal_ValidateSubmission
 ON dbo.Proposal
 AFTER INSERT
 AS
@@ -28,7 +20,6 @@ BEGIN
 END;
 GO
 
--- 2. Validate Assignment creation & sync Project.Status with Assignment.Status
 CREATE OR ALTER TRIGGER dbo.trg_Assignment_SyncProjectStatus
 ON dbo.Assignment
 AFTER INSERT, UPDATE
@@ -36,7 +27,6 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    -- On INSERT, ensure the linked Proposal is Accepted
     IF EXISTS (
         SELECT 1
         FROM inserted i
@@ -50,7 +40,6 @@ BEGIN
         THROW 50002, 'Assignment rejected: Linked Proposal must have status Accepted.', 1;
     END
 
-    -- Auto-fill EndDate when an Assignment is marked Completed without an EndDate
     UPDATE a
     SET a.EndDate = CASE
                         WHEN CAST(SYSDATETIME() AS DATE) >= a.StartDate THEN CAST(SYSDATETIME() AS DATE)
@@ -61,7 +50,6 @@ BEGIN
     WHERE i.Status = 'Completed'
       AND a.EndDate IS NULL;
 
-    -- Sync Project status to 'In Progress' when Assignment is Active
     UPDATE pr
     SET pr.Status = 'In Progress'
     FROM dbo.Project pr
@@ -70,7 +58,6 @@ BEGIN
     WHERE i.Status = 'Active'
       AND pr.Status IN ('Open', 'In Progress');
 
-    -- Sync Project status to 'Completed' when Assignment is Completed
     UPDATE pr
     SET pr.Status = 'Completed'
     FROM dbo.Project pr
@@ -81,7 +68,6 @@ BEGIN
 END;
 GO
 
--- 3. Prevent overpayments and auto-fill PaymentDate for Successful payments
 CREATE OR ALTER TRIGGER dbo.trg_Payment_ValidateAndAutoTimestamp
 ON dbo.Payment
 AFTER INSERT, UPDATE
@@ -89,7 +75,6 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    -- Block payments for Cancelled assignments
     IF EXISTS (
         SELECT 1
         FROM inserted i
@@ -102,7 +87,6 @@ BEGIN
         THROW 50003, 'Payment rejected: Cannot record Pending or Successful payment for a Cancelled assignment.', 1;
     END
 
-    -- Prevent total Successful payments from exceeding Assignment.AgreedAmount
     IF EXISTS (
         SELECT 1
         FROM (
@@ -124,7 +108,6 @@ BEGIN
         THROW 50004, 'Payment rejected: Total Successful payments cannot exceed the Assignment AgreedAmount.', 1;
     END
 
-    -- Auto-set PaymentDate when marked Successful without a date
     UPDATE pay
     SET pay.PaymentDate = SYSDATETIME()
     FROM dbo.Payment pay
@@ -134,7 +117,6 @@ BEGIN
 END;
 GO
 
--- 4. Allow Reviews only for Completed Assignments
 CREATE OR ALTER TRIGGER dbo.trg_Review_RequireCompletedAssignment
 ON dbo.Review
 AFTER INSERT, UPDATE
@@ -155,7 +137,6 @@ BEGIN
 END;
 GO
 
--- 5. Protect Projects that already have Assignments from accidental deletion
 CREATE OR ALTER TRIGGER dbo.trg_Project_PreventDeleteWithAssignments
 ON dbo.Project
 INSTEAD OF DELETE

@@ -1,12 +1,4 @@
--- ============================================================================
--- Group 67 - PUSL2019 Information Management & Retrieval
--- Member 5: Advanced Database Features - Stored Procedures (5)
--- Target DBMS: Azure SQL Database / Microsoft SQL Server (AIFreelancingDB)
--- Note: Do NOT include USE AIFreelancingDB; when executing on Azure SQL.
--- ============================================================================
-
--- 1. Submit a new Proposal with validation
-CREATE OR ALTER PROCEDURE dbo.usp_SubmitProposal
+﻿CREATE OR ALTER PROCEDURE dbo.usp_SubmitProposal
     @FreelancerID INT,
     @ProjectID INT,
     @BidAmount DECIMAL(12,2),
@@ -57,7 +49,6 @@ BEGIN
 END;
 GO
 
--- 2. Accept a Proposal, reject competing Pending proposals, and create Assignment
 CREATE OR ALTER PROCEDURE dbo.usp_AcceptProposalAndCreateAssignment
     @ProposalID INT,
     @StartDate DATE = NULL
@@ -101,19 +92,16 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
 
-        -- Accept the chosen proposal
         UPDATE dbo.Proposal
         SET Status = 'Accepted'
         WHERE ProposalID = @ProposalID;
 
-        -- Reject other pending proposals on the same project
         UPDATE dbo.Proposal
         SET Status = 'Rejected'
         WHERE ProjectID = @ProjectID
           AND ProposalID <> @ProposalID
           AND Status = 'Pending';
 
-        -- Create the Assignment (trg_Assignment_SyncProjectStatus updates Project.Status to 'In Progress')
         INSERT INTO dbo.Assignment (ProposalID, AgreedAmount, StartDate, Status)
         VALUES (@ProposalID, @BidAmount, @EffectiveStartDate, 'Active');
 
@@ -148,7 +136,6 @@ BEGIN
 END;
 GO
 
--- 3. Record a Payment and return updated remaining balance
 CREATE OR ALTER PROCEDURE dbo.usp_RecordPayment
     @AssignmentID INT,
     @Amount DECIMAL(12,2),
@@ -217,7 +204,6 @@ BEGIN
 END;
 GO
 
--- 4. Complete an Active Assignment (and sync parent Project to Completed)
 CREATE OR ALTER PROCEDURE dbo.usp_CompleteAssignment
     @AssignmentID INT,
     @EndDate DATE = NULL
@@ -250,7 +236,6 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
 
-        -- trg_Assignment_SyncProjectStatus also syncs Project.Status = 'Completed'
         UPDATE dbo.Assignment
         SET Status = 'Completed',
             EndDate = @EffectiveEndDate
@@ -283,7 +268,6 @@ BEGIN
 END;
 GO
 
--- 5. Search & Rank Matching Active Freelancers for a given Project
 CREATE OR ALTER PROCEDURE dbo.usp_SearchMatchingFreelancersForProject
     @ProjectID INT
 AS

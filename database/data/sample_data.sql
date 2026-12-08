@@ -1,5 +1,3 @@
-USE AIFreelancingDB;
-
 INSERT INTO Freelancer (FullName, Email, Bio, Phone, HourlyRate, ProfileStatus) VALUES
 (N'Nuwan Perera', N'nuwan.perera@mail.lk', N'NLP engineer with 5 years experience.', N'+94771234501', 4500, 'Active'),
 (N'Ishara Fernando', N'ishara.f@mail.lk', N'Computer vision specialist.', N'+94771234502', 5500, 'Active'),

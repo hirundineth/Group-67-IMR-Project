@@ -1,5 +1,3 @@
-USE AIFreelancingDB;
-
 CREATE TABLE Freelancer (
     FreelancerID INT IDENTITY(1,1) PRIMARY KEY,
     FullName NVARCHAR(100) NOT NULL,

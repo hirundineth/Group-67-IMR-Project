@@ -4,56 +4,124 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Projects & Services Platform</title>
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="#">AI Freelance Hub</a>
+<div id="appNavbar"></div>
 
-            <button class="navbar-toggler" data-bs-toggle="collapse"
-                data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#services">Services</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#stats">Statistics</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="btn btn-primary" href="projects.html">
-                            Manage Projects
-                        </a>
-                    </li>
-                </ul>
-            </div>
+<section class="hero">
+    <div class="container text-center">
+        <h1>AI Projects &amp; Services Marketplace</h1>
+        <p>Connect with AI experts, manage projects, track proposals, assignments, payments, and analytics.</p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <a href="projects.html" class="btn btn-lg btn-primary">Manage Projects</a>
+            <a href="workflow.html" class="btn btn-lg btn-outline-light">Proposals &amp; Payments</a>
+            <a href="reports.html" class="btn btn-lg btn-outline-light">View Reports</a>
         </div>
-    </nav>
+    </div>
+</section>
 
-    
-    <section class="hero">
-        <div class="container text-center">
-            <h1>AI Projects & Services Marketplace</h1>
-            <p>
-                Connect with AI experts and manage AI projects efficiently.
-            </p>
+<div class="container my-5">
+    <div id="statusAlert" class="alert d-none" role="alert"></div>
 
-            <a href="projects.html" class="btn btn-lg btn-primary">
-                Manage Projects
-            </a>
-        </div>
+    <section id="stats" class="mb-5">
+        <h2 class="mb-3">Platform Statistics</h2>
+        <div class="row g-3" id="statsGrid"></div>
     </section>
 
-    
+    <section id="services" class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="mb-0">AI Services</h2>
+            <a href="catalog.html" class="btn btn-sm btn-outline-primary">Manage Skills &amp; Services</a>
+        </div>
+        <div class="row g-3" id="servicesGrid"></div>
+    </section>
+
+    <section class="mb-4">
+        <h2 class="mb-3">Platform Modules</h2>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card h-100 stat-card p-3">
+                    <h5>Freelancers &amp; Clients</h5>
+                    <p class="text-muted mb-3">Manage freelancer profiles, multi-skills, AI services, and client/organization records.</p>
+                    <a href="people.html" class="btn btn-outline-primary btn-sm mt-auto">Open People</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 stat-card p-3">
+                    <h5>Projects &amp; Requirements</h5>
+                    <p class="text-muted mb-3">Post AI projects, manage requirements &amp; skills, and search matching freelancers.</p>
+                    <a href="projects.html" class="btn btn-outline-primary btn-sm mt-auto">Open Projects</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 stat-card p-3">
+                    <h5>Proposals, Assignments &amp; Pay</h5>
+                    <p class="text-muted mb-3">Submit and accept proposals, track assignments, record payments, and submit reviews.</p>
+                    <a href="workflow.html" class="btn btn-outline-primary btn-sm mt-auto">Open Workflow</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    renderNavbar("home");
+    try {
+        const data = await requestJson(`${API_BASE}/reports/overview`);
+        const stats = data.stats || {};
+        const statCards = [
+            { label: "Active Freelancers", value: stats.ActiveFreelancers ?? 0 },
+            { label: "Clients & Orgs", value: stats.TotalClients ?? 0 },
+            { label: "Total Projects", value: `${stats.TotalProjects ?? 0} (${stats.OpenProjects ?? 0} Open)` },
+            { label: "Active Assignments", value: stats.ActiveAssignments ?? 0 },
+            { label: "Successful Payments", value: formatMoney(stats.TotalPaymentsProcessed) }
+        ];
+
+        const statsGrid = document.getElementById("statsGrid");
+        statCards.forEach((item) => {
+            const col = document.createElement("div");
+            col.className = "col-md-4 col-lg";
+            const card = document.createElement("div");
+            card.className = "card stat-card p-3 h-100";
+            const label = document.createElement("div");
+            label.className = "text-muted small";
+            label.textContent = item.label;
+            const val = document.createElement("div");
+            val.className = "fs-4 fw-bold mt-1";
+            val.textContent = String(item.value);
+            card.appendChild(label);
+            card.appendChild(val);
+            col.appendChild(card);
+            statsGrid.appendChild(col);
+        });
+
+        const servicesGrid = document.getElementById("servicesGrid");
+        (data.services || []).forEach((svc) => {
+            const col = document.createElement("div");
+            col.className = "col-md-6 col-lg-4";
+            const card = document.createElement("div");
+            card.className = "card stat-card p-3 h-100";
+            const title = document.createElement("h6");
+            title.className = "fw-bold";
+            title.textContent = svc.ServiceName;
+            const meta = document.createElement("div");
+            meta.className = "small text-muted";
+            meta.textContent = `Projects: ${svc.TotalProjects} (${svc.CompletedProjects} Completed) | Avg Rating: ${svc.AvgServiceRating ?? "N/A"}`;
+            card.appendChild(title);
+            card.appendChild(meta);
+            col.appendChild(card);
+            servicesGrid.appendChild(col);
+        });
+    } catch (error) {
+        showAlert(error.message, "danger");
+    }
+});
+</script>
 </body>
 </html>

@@ -1,33 +1,37 @@
+require("dotenv").config({
+    path: require("path").resolve(__dirname, "..", ".env")
+});
+
 const sql = require("mssql");
 
 const config = {
-
-    user: " teamdev",
-    password: "control@group67",
-
-    server: "hirun-sql-server01.database.windows.net",
-
-    database: "AIFreelancingDB",
-
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    server: process.env.DB_SERVER,
+    database: process.env.DB_NAME,
     options: {
-        encrypt: false,
-        trustServerCertificate: true
+        encrypt: true,
+        trustServerCertificate: false
     }
 };
 
 async function getConnection() {
+    const missingSettings = Object.entries({
+        DB_USER: config.user,
+        DB_PASSWORD: config.password,
+        DB_SERVER: config.server,
+        DB_NAME: config.database
+    })
+        .filter(([, value]) => !value)
+        .map(([name]) => name);
 
-    try {
-
-        let pool =
-        await sql.connect(config);
-
-        return pool;
-
-    } catch(error) {
-
-        console.log(error);
+    if (missingSettings.length > 0) {
+        throw new Error(
+            `Missing database settings: ${missingSettings.join(", ")}`
+        );
     }
+
+    return sql.connect(config);
 }
 
 module.exports = {

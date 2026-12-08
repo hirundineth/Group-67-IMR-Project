@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancers & Clients</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="appNavbar"></div>
+
+<div class="container pb-5">
+    <h1 class="mb-3">Freelancers &amp; Clients</h1>
+    <div id="statusAlert" class="alert d-none" role="alert"></div>
+
+    <ul class="nav nav-tabs mb-4" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#freelancersTab" type="button" role="tab">
+                Freelancer Profiles
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#clientsTab" type="button" role="tab">
+                Clients &amp; Organizations
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="freelancersTab" role="tabpanel">
+            <div class="card p-3 mb-4">
+                <h4 id="freelancerFormTitle">Add New Freelancer</h4>
+                <form id="freelancerForm">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="fFullName" class="form-label">Full Name</label>
+                            <input type="text" id="fFullName" class="form-control" maxlength="100" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="fEmail" class="form-label">Email</label>
+                            <input type="email" id="fEmail" class="form-control" maxlength="255" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="fPhone" class="form-label">Phone</label>
+                            <input type="text" id="fPhone" class="form-control" maxlength="30">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="fHourlyRate" class="form-label">Hourly Rate</label>
+                            <input type="number" id="fHourlyRate" class="form-control" min="0.01" step="0.01">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="fStatus" class="form-label">Profile Status</label>
+                            <select id="fStatus" class="form-select" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-md-12">
+                            <label for="fBio" class="form-label">Bio</label>
+                            <textarea id="fBio" class="form-control" rows="2" maxlength="1000"></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-3 d-flex gap-2">
+                        <button type="submit" id="fSubmitBtn" class="btn btn-success">Add Freelancer</button>
+                        <button type="button" id="fCancelBtn" class="btn btn-secondary d-none">Cancel Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <input type="text" id="fSearchInput" class="form-control mb-3" placeholder="Search freelancers by name, email, skill, or service">
+
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Hourly Rate</th>
+                            <th>Status</th>
+                            <th>Skills</th>
+                            <th>AI Services</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="freelancerTable"></tbody>
+                </table>
+            </div>
+
+            <div id="freelancerManagePanel" class="card p-3 d-none">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0" id="freelancerManageHeading">Manage Freelancer Skills &amp; Services</h4>
+                    <button type="button" id="closeManagePanelBtn" class="btn btn-sm btn-outline-secondary">Close</button>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <h5>Assign Skill</h5>
+                        <form id="fSkillForm" class="row g-2 mb-3">
+                            <div class="col-sm-6">
+                                <select id="fSkillSelect" class="form-select" required></select>
+                            </div>
+                            <div class="col-sm-4">
+                                <select id="fSkillLevel" class="form-select" required>
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                    <option value="Expert">Expert</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-2">
+                                <button type="submit" class="btn btn-primary w-100">Add</button>
+                            </div>
+                        </form>
+                        <div id="fAssignedSkills"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h5>Assign AI Service</h5>
+                        <form id="fServiceForm" class="d-flex gap-2 mb-3">
+                            <select id="fServiceSelect" class="form-select" required></select>
+                            <button type="submit" class="btn btn-primary">Add</button>
+                        </form>
+                        <div id="fAssignedServices"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="clientsTab" role="tabpanel">
+            <div class="card p-3 mb-4">
+                <h4 id="clientFormTitle">Add New Client / Organization</h4>
+                <form id="clientForm">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="cFullName" class="form-label">Full Name</label>
+                            <input type="text" id="cFullName" class="form-control" maxlength="100" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="cEmail" class="form-label">Email</label>
+                            <input type="email" id="cEmail" class="form-control" maxlength="255" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="cType" class="form-label">Client Type</label>
+                            <select id="cType" class="form-select" required>
+                                <option value="Organization">Organization</option>
+                                <option value="Individual">Individual</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="cOrgName" class="form-label">Organization Name (optional)</label>
+                            <input type="text" id="cOrgName" class="form-control" maxlength="150">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="cPhone" class="form-label">Phone</label>
+                            <input type="text" id="cPhone" class="form-control" maxlength="30">
+                        </div>
+                    </div>
+                    <div class="mt-3 d-flex gap-2">
+                        <button type="submit" id="cSubmitBtn" class="btn btn-success">Add Client</button>
+                        <button type="button" id="cCancelBtn" class="btn btn-secondary d-none">Cancel Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <input type="text" id="cSearchInput" class="form-control mb-3" placeholder="Search clients by name, organization, email, or type">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Type</th>
+                            <th>Organization</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="common.js"></script>
+<script src="people.js"></script>
+</body>
+</html>

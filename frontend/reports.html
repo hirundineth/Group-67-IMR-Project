@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporting &amp; Data Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="appNavbar"></div>
+
+<div class="container pb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="mb-0">Reporting &amp; Data Analysis</h1>
+        <button type="button" id="refreshReportsBtn" class="btn btn-outline-primary btn-sm">Refresh Reports</button>
+    </div>
+
+    <div id="statusAlert" class="alert d-none" role="alert"></div>
+
+    <ul class="nav nav-pills mb-4 flex-wrap gap-1" id="reportTabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-report="topFreelancers" type="button">1. Top Freelancers</button></li>
+        <li class="nav-item"><button class="nav-link" data-report="clientBudgets" type="button">2. Client Balances</button></li>
+        <li class="nav-item"><button class="nav-link" data-report="serviceDemand" type="button">3. AI Service Revenue</button></li>
+        <li class="nav-item"><button class="nav-link" data-report="skillGap" type="button">4. Skill Demand vs Supply</button></li>
+        <li class="nav-item"><button class="nav-link" data-report="paymentBreakdown" type="button">5. Payment Breakdown</button></li>
+        <li class="nav-item"><button class="nav-link" data-report="proposalCompetitiveness" type="button">6. Proposal Competitiveness</button></li>
+        <li class="nav-item"><button class="nav-link" data-report="projectPayments" type="button">View: Project Payments</button></li>
+        <li class="nav-item"><button class="nav-link" data-report="freelancerSkillsOverview" type="button">View: Freelancer Skills</button></li>
+    </ul>
+
+    <div class="card p-3">
+        <h4 id="reportHeading" class="mb-3">Report</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-sm align-middle">
+                <thead class="table-dark" id="reportTableHead"></thead>
+                <tbody id="reportTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="common.js"></script>
+<script src="reports.js"></script>
+</body>
+</html>

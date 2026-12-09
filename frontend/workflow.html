@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposals, Assignments, Payments &amp; Reviews</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="appNavbar"></div>
+
+<div class="container pb-5">
+    <h1 class="mb-3">Proposals, Assignments, Payments &amp; Reviews</h1>
+    <div id="statusAlert" class="alert d-none" role="alert"></div>
+
+    <ul class="nav nav-tabs mb-4" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#proposalsTab" type="button" role="tab">
+                Proposals
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#assignmentsTab" type="button" role="tab">
+                Assignments &amp; Tracking
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#paymentsTab" type="button" role="tab">
+                Payments
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#reviewsTab" type="button" role="tab">
+                Ratings &amp; Reviews
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="proposalsTab" role="tabpanel">
+            <div class="card p-3 mb-4">
+                <h4>Submit Proposal</h4>
+                <form id="proposalForm" class="row g-3">
+                    <div class="col-md-4">
+                        <label for="propProjectId" class="form-label">Project (Open projects accept bids)</label>
+                        <select id="propProjectId" class="form-select" required></select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="propFreelancerId" class="form-label">Freelancer</label>
+                        <select id="propFreelancerId" class="form-select" required></select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="propBidAmount" class="form-label">Bid Amount</label>
+                        <input type="number" id="propBidAmount" class="form-control" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="col-12">
+                        <label for="propText" class="form-label">Proposal Text</label>
+                        <textarea id="propText" class="form-control" rows="2" required></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-success">Submit Proposal</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Project</th>
+                            <th>Client</th>
+                            <th>Freelancer</th>
+                            <th>Bid</th>
+                            <th>Proposal</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="proposalTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="assignmentsTab" role="tabpanel">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Project</th>
+                            <th>Client</th>
+                            <th>Freelancer</th>
+                            <th>Agreed</th>
+                            <th>Service Fee (10%)</th>
+                            <th>Net Payout</th>
+                            <th>Remaining Balance</th>
+                            <th>Dates</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assignmentTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="paymentsTab" role="tabpanel">
+            <div class="card p-3 mb-4">
+                <h4>Record Payment</h4>
+                <form id="paymentForm" class="row g-3">
+                    <div class="col-md-4">
+                        <label for="payAssignmentId" class="form-label">Assignment</label>
+                        <select id="payAssignmentId" class="form-select" required></select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="payAmount" class="form-label">Amount</label>
+                        <input type="number" id="payAmount" class="form-control" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="payMethod" class="form-label">Method</label>
+                        <select id="payMethod" class="form-select" required>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Card">Card</option>
+                            <option value="Online Gateway">Online Gateway</option>
+                            <option value="Mobile Wallet">Mobile Wallet</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="payStatus" class="form-label">Status</label>
+                        <select id="payStatus" class="form-select" required>
+                            <option value="Successful">Successful</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Failed">Failed</option>
+                            <option value="Refunded">Refunded</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="payRef" class="form-label">Transaction Ref</label>
+                        <input type="text" id="payRef" class="form-control" maxlength="100">
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-success">Record Payment</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Project</th>
+                            <th>Freelancer</th>
+                            <th>Client</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Ref</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="reviewsTab" role="tabpanel">
+            <div class="card p-3 mb-4">
+                <h4>Submit Review (Completed Assignments Only)</h4>
+                <form id="reviewForm" class="row g-3">
+                    <div class="col-md-5">
+                        <label for="revAssignmentId" class="form-label">Assignment</label>
+                        <select id="revAssignmentId" class="form-select" required></select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="revRole" class="form-label">Reviewer Role</label>
+                        <select id="revRole" class="form-select" required>
+                            <option value="Client">Client</option>
+                            <option value="Freelancer">Freelancer</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="revRating" class="form-label">Rating (1–5)</label>
+                        <select id="revRating" class="form-select" required>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label for="revComment" class="form-label">Comment</label>
+                        <textarea id="revComment" class="form-control" rows="2" maxlength="1000"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-success">Submit Review</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Project</th>
+                            <th>Reviewer Role</th>
+                            <th>Client</th>
+                            <th>Freelancer</th>
+                            <th>Rating</th>
+                            <th>Comment</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reviewTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="common.js"></script>
+<script src="workflow.js"></script>
+</body>
+</html>
